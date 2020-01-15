@@ -1,7 +1,7 @@
 # Ruby test stuff
 ## Test setup
-* `def before_setup`
-* `def after_teardown`
+* `setup do`
+* `teardown do`
 
 # UI Tests
 ## Single UI Test File
