@@ -17,3 +17,13 @@ Something to try soon would be the following:
 
 ## Dashboard test
 `find . -type f \( -name "*.rb" -o -name "*.feature" \) | entr -scr 'pushd dashboard; RAILS_ENV=test bundle exec spring testunit test/controllers/courses_controller_test.rb --name test_user_calling_get_index_should_receive_success; popd'`
+
+# Errors
+TODO get actual error
+```
+needs migrate 
+```
+Do this:
+```
+pushd dashboard; bundle exec rake db:migrate RAILS_ENV=test; popd
+```
