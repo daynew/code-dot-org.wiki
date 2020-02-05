@@ -2,13 +2,21 @@
 ## Test setup
 * `setup do`
 * `teardown do`
-
+# Pegasus
+## Single unit test
+```
+RAILS_ENV=test bundle exec rake test:pegasus TEST=test/test_pegasus_documents.rb
+```
 # UI Tests
 ## Single UI Test File
-`pushd dashboard/test/ui; bundle exec ./runner.rb -l -f features/sometest.feature; popd`
+```
+pushd dashboard/test/ui; bundle exec ./runner.rb -l -f features/sometest.feature; popd
+```
 
 Something to try soon would be the following:
-`bundle exec rake test:ui feature=dashboard/test/ui/features/sometest.feature`
+```
+bundle exec rake test:ui feature=dashboard/test/ui/features/sometest.feature
+```
 
 # Auto run tests on file change
 
