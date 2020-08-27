@@ -8,7 +8,13 @@ environment varchar(128),
 );
 ```
 
-# ALTER TABLE
+# ADD COLUMN
+```
+ALTER TABLE analysis.i18n_string_tracking_events
+ADD source varchar(100);
+```
+
+# ALTER COLUMN
 ```
 ALTER TABLE analysis.i18n_string_tracking_events
 ALTER COLUMN string_key TYPE varchar(400);
