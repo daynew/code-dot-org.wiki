@@ -23,6 +23,21 @@ bundle exec rake test:ui feature=dashboard/test/ui/features/sometest.feature
 ## UI Test
 `find . -type f \( -name "*.rb" -o -name "*.feature" \) | entr -scr 'pushd dashboard/test/ui; ./runner.rb -l --html --eyes -f features/markdown_rendering.feature; popd'`
 
+### Workaround for MacOS
+```
+diff --git a/dashboard/test/ui/utils/selenium_browser.rb b/dashboard/test/ui/utils/selenium_browser.rb
+index 3bbcd0a6eb5..004274811c2 100644
+--- a/dashboard/test/ui/utils/selenium_browser.rb
++++ b/dashboard/test/ui/utils/selenium_browser.rb
+@@ -7,6 +7,7 @@ module SeleniumBrowser
+     options = {}
+     case browser
+     when :chrome
++      Selenium::WebDriver::Chrome.driver_path = "/Users/daycode/.webdrivers/chromedriver"
+       options[:options] = Selenium::WebDriver::Chrome::Options.new
+       options[:options].add_argument('headless') if headless
+       options[:options].add_argument('window-size=1280,1024')
+```
 ## Dashboard test
 `find . -type f \( -name "*.rb" -o -name "*.feature" \) | entr -scr 'pushd dashboard; RAILS_ENV=test bundle exec spring testunit test/controllers/courses_controller_test.rb --name test_user_calling_get_index_should_receive_success; popd'`
 
